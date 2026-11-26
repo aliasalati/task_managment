@@ -11,7 +11,7 @@ from .serializer import RegisterSerializer, LoginSrializer
 
 @extend_schema(
     request=RegisterSerializer,
-    responses={201: None}
+    responses={201: RegisterSerializer}
 )
 class RegisterView(APIView):
 
@@ -23,7 +23,7 @@ class RegisterView(APIView):
 
 @extend_schema(
     request=LoginSrializer,
-    responses={200:None}
+    responses={200: LoginSrializer}
 )
 class LoginView(APIView):
 
