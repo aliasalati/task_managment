@@ -48,6 +48,9 @@ class AccountTest(APITestCase):
         url = reverse("logout")
         user = User.objects.create_superuser(username="ali", password="aliasghar")
         refresh = RefreshToken.for_user(user)
+        self.client.credentials(
+            HTTP_AUTHORIZATION=f"Bearer {refresh.access_token}"
+        )
         request = self.client.post(url, {"refresh" : str(refresh)})
         self.assertEqual(request.status_code, 205)
 
@@ -55,6 +58,9 @@ class AccountTest(APITestCase):
         url = reverse("logout")
         user = User.objects.create_superuser(username="ali", password="aliasghar")
         refresh = RefreshToken.for_user(user)
+        self.client.credentials(
+            HTTP_AUTHORIZATION = f"Bearer {refresh.access_token}"
+        )
         request = self.client.post(url, {"refresh" : str(refresh)})
         self.assertEqual(request.status_code, 205)
         response = self.client.post(reverse("token_refresh"), {"refresh" : refresh})

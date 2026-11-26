@@ -5,9 +5,14 @@ from rest_framework import status
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.exceptions import TokenError
+from drf_spectacular.utils import extend_schema
 
 from .serializer import RegisterSerializer, LoginSrializer
 
+@extend_schema(
+    request=RegisterSerializer,
+    responses={201: None}
+)
 class RegisterView(APIView):
 
     def post(self, request):
@@ -16,6 +21,10 @@ class RegisterView(APIView):
         user = serializer.save()
         return Response({"message" : "User created successfully"}, status=status.HTTP_201_CREATED)
 
+@extend_schema(
+    request=LoginSrializer,
+    responses={200:None}
+)
 class LoginView(APIView):
 
     def post(self, request):
@@ -38,6 +47,8 @@ class LogoutView(APIView):
             if not refresh:
                 return Response({"message" : "Refresh token is required"}, status=status.HTTP_400_BAD_REQUEST)
             token = RefreshToken(refresh)
+            if int(token["user_id"]) != request.user.id:
+                return Response({"message" : "Token does not belong to this user"}, status=status.HTTP_403_FORBIDDEN)
             token.blacklist()
 
         except TokenError:

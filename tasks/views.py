@@ -15,7 +15,7 @@ class ListCreateTask(ListCreateAPIView):
     filter_backends = [DjangoFilterBackend,
                        SearchFilter,
                        OrderingFilter]
-    filter_class = TaskFilter
+    filterset_class = TaskFilter
     filterset_fields = [
         "title",
         "description",

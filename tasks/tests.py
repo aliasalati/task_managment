@@ -19,7 +19,7 @@ class TaskTestAPI(APITestCase):
         )
         request = self.client.get(url)
         self.assertEqual(request.status_code, 200)
-        self.assertEqual(len(request.data), 2)
+        self.assertEqual(len(request.data["results"]), 2)
 
     def test_create_task(self):
         url = reverse("task-list-create")

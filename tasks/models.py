@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 class Task(models.Model):
 
     class STATUS_CHOICES(models.TextChoices):
-        PEDING = "peding", "Peding"
+        PENDING = "pending", "Pending"
         IN_PROGRESS = "inprogress", "In Progress"
         COMPLETED = "completed", "Completed"
 
@@ -19,4 +19,4 @@ class Task(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     due_date = models.DateTimeField()
     priority = models.IntegerField(choices=PRIORITY_CHOICES.choices, default=PRIORITY_CHOICES.MEDIUM)
-    status = models.CharField(choices=STATUS_CHOICES.choices, default=STATUS_CHOICES.PEDING)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES.choices, default=STATUS_CHOICES.PENDING)
